@@ -18,7 +18,7 @@ AmEditor ( アムエディタ ) は、Windows 11 向けのテキストエディ�
 - 構文の色分け、grep、印刷、選択範囲の16進表示。色分けの語・コメントの記号・ブロックと目次の規則は、言語ごとの「言語セット」にまとまっていて、環境設定の画面で、見て、複製して、直せます ( 拡張子との関連付けも、表で変えられます )
 - 単語補完：入力中に、2 文字以上打って手を止めると、候補のリストが出ます ( 最近打った語、開いたファイルの語、言語セットの語の順。`Tab` で確定。環境設定でオフにできます )
 - 色分けの語を 2 つのグループ ( キーワードとキーワード2 ) に分けて、それぞれ色と太字を選べます ( たとえば、PowerShell の予約語とコマンドレット )
-- ファイルの関連付けを、環境設定でグループごとに選べます。インストーラーでは「推奨 1」「推奨 2」「あとで行う」の 3 択です。エクスプローラーの右クリックに、「AmEditor で編集」も出せます ( 任意 )
+- ファイルの関連付けを、環境設定でグループごとに選べます。テキストの拡張子は「プログラムから開く」の候補に AmEditor が加わり、`.bat` などの実行する拡張子は、実行はそのままで、右クリックに「AmEditor で編集」が加わります ( テキストの拡張子の右クリックの項目は任意 ) 。インストーラーでは「推奨 1」「推奨 2」「あとで行う」の 3 択です。ダブルクリックで開くアプリ ( 既定のアプリ ) は、利用者が Windows の画面で選びます
 - 折り返し、行番号、ルーラー、行末記号・全角空白・タブの表示、ブロックの折りたたみ
 - タブを右クリックして、そのタブだけの表示 ( 行番号、ルーラー、折り返し、ブロックライン、目次、プレビューなど ) や、タブ幅、正規表現の種類を切り替えられる ( タブを閉じると、既定に戻ります。ずっと使う値は、環境設定の「新しく開くタブの既定値」で決めます )
 - `.aem` マクロの実行と録画
@@ -28,7 +28,7 @@ AmEditor ( アムエディタ ) は、Windows 11 向けのテキストエディ�
 - 文字種・文字幅の変換 ( 全角・半角、かな ) 、行頭・行末の空白の削除、タブと空白の置き換え ( `:retab` )
 - 外部コマンドとの連携 ( `:r !コマンド` で出力を挿入、`:範囲!コマンド` で範囲を加工 ) 
 - 書式付きプレビュー ( 読み取り専用。編集しながら、右に表示 ) 。Markdown に加えて、拡張子から HTML・XML・JSON・YAML を選びます ( XML・JSON・YAML は折りたたみ式の木で表示 ) 。画像は、書式のみ ( 読み込まない ) と、画像も表示 ( 文書の参照先から取得 ) を選べる。約400万文字を超える文書では、プレビューは出ない
-- 表示言語は日本語と英語
+- 表示言語は日本語と英語。ほかの言語は、インストール先の `locale` フォルダーにあるひな形を訳して置くと、足せます ( 訳の無い所は英語で表示します )
 - 遊びの機能として、キャレットの位置を、ちびキャラが指し棒で指します ( 既定はオフ。絵はインストーラーで入れるかを選べます。**同梱の絵の描き換えは禁止です**。[利用規約の第5条](TERMS.md#5-禁止事項)参照 )
 
 ### 画面の例
@@ -109,7 +109,7 @@ AmEditor 自体には、更新の確認などの通信機能はありません�
 メニューの「設定」→「環境設定」の「言語セット」です。言語を選んで、色分けの語・コメントの記号・ブロックと目次の規則を、直せます。標準の言語セットは、更新で元に戻るので、直すときは、［複製］して、別の名前で使ってください。拡張子と言語セットの対応は、同じ画面の表で変えられます。
 
 **設定はどこで変えますか。表示言語を英語に ( 日本語に ) したいのですが。**
-メニューの「設定」→「環境設定」です。表示言語は、「外観」の先頭にあります。変更は、AmEditor を起動し直したあとに反映されます。初期値は、OS の言語に従います。
+メニューの「設定」→「環境設定」です。表示言語は、「外観」の先頭にあります。変更は、AmEditor を起動し直したあとに反映されます。初期値は、OS の言語に従います。日本語と英語のほかの言語を足したいときは、インストール先の `locale\README.txt` をご覧ください。
 
 **インストールのときに「Windows によって PC が保護されました」と出ました。**
 「[インストールと更新](#インストールと更新)」の注意書きをご覧ください。
@@ -147,7 +147,7 @@ GitHub のアカウントがない場合は、メール ( freewaresupport@amnesi
 - **Per-tab view settings (right-click a tab):** toggle line numbers, ruler, word wrap, block lines, outline and preview for that tab only, and change its tab width and regex flavor. They return to the defaults when the tab is closed; set lasting values in Preferences ("Defaults for new tabs"). This replaces the old "This tab only..." dialog.
 - **Word completion:** after you type 2 or more characters and pause, a suggestion list appears (recently typed words, words in the opened file, then language-set words). Press `Tab` to accept; it can be turned off in Preferences, and a completion key (`Ctrl+Space` or `Ctrl+J`) shows it on demand.
 - **Two keyword colors and bold:** language sets can split their words into two groups (keywords and keyword 2, e.g. PowerShell reserved words and cmdlets), each with its own color and an optional bold.
-- **File associations:** choose extensions by group in Preferences; the installer offers "Recommended 1", "Recommended 2" or "Later". An optional "Edit with AmEditor" item can be added to the Explorer right-click menu.
+- **File associations:** choose extensions by group in Preferences. Text types are added to "Open with"; executable types (`.bat` etc.) keep running as before and get an "Edit with AmEditor" right-click item (optional for text types). The installer offers "Recommended 1", "Recommended 2" or "Later". You choose the default app (what double-click opens) in Windows.
 - **Comparison (diff) size limit:** diff works on up to 100,000 lines and 3,000,000 characters in total (both tabs together). Larger files can still be opened, searched and replaced; AmEditor refuses to compare them and shows a message.
 - **Requirements:** Windows 11 (x64). The installer lets you choose the bundled-runtime edition (about 113 MB; .NET is not needed; the default; AmEditor is fully tested with this one) or a runtime-dependent edition (about 3 MB; uses the .NET 10 Desktop Runtime (x64) on your PC; some features may not work depending on your .NET version). For silent installs, use `/RUNTIME=self` (default) or `/RUNTIME=fd` (runtime-dependent). No administrator rights are needed; it installs per user. To update, run the new installer.
 - **Formatted preview (read-only):** show a formatted preview of the current tab in its right half while you edit (View → Preview, or `:preview`). Markdown, plus HTML, XML, JSON and YAML chosen by file extension (XML, JSON and YAML as a collapsible tree). Images are off by default ("text formatting only", no network access); "with images" loads what the text refers to, including external URLs, so keep the default for Markdown you received. It is not shown for documents over about 4 million characters. It uses the Microsoft Edge WebView2 Runtime that ships with Windows 11.
@@ -155,6 +155,7 @@ GitHub のアカウントがない場合は、メール ( freewaresupport@amnesi
 - **Terms:** Free for individuals and organizations, personal or commercial use, with no limit on installations. Please do not redistribute modified copies, and distribute only through this page (redistribution inside your own organization is allowed under conditions). The software is provided "as is" without warranty. The Japanese text of the [Terms of Use](TERMS.md) is authoritative; an [English reference translation](TERMS.en.md) is provided and is not legally binding.
 - **Character art (optional, just for fun):** a small character can point at the caret. It is off by default, and you choose whether to install the art in the installer. **Please do not redraw the bundled art** or distribute redrawn versions (Section 5 of the terms). Deleting it, or using art you drew yourself (put it in the `mascot` folder next to `AmEditor.exe`), is entirely fine.
 - **English UI:** the English screens were translated by the author and have **not** been reviewed by a native English speaker. If you find something odd, please let us know.
+- **Other UI languages:** Japanese and English are built in. To add another language, translate the template in the `locale` folder of the installation (see `locale\README.txt`); untranslated items are shown in English.
 - **Bug reports and requests:** please use [Issues](https://github.com/amnesia828-coder/AmEditor-Release/issues) (a GitHub account is required). Both Japanese and English are welcome; replies are mainly in Japanese, with short English where possible. No response or fix is guaranteed. Without a GitHub account you can write to freewaresupport@amnesia.to. Replies may land in your spam folder, so please allow mail from `@amnesia.to`.
 - **Support the author (optional):** if you like AmEditor, you can send an Amazon.co.jp eGift Card (these are country-specific and may not be available outside Japan; there is no need to send anything); it is a voluntary gift, not payment, and does not change features or support. See [Terms, Article 3](TERMS.en.md#3-supporting-the-author).
 
