@@ -14,6 +14,7 @@ AmEditor ( アムエディタ ) は、Windows 11 向けのテキストエディ�
 - GB 級の大きなテキストファイルを開いて、検索・置換できる
 - タブと文書ウィンドウ ( MDI ) 、タブ同士の比較 ( diff ) 。比較したまま編集できる ( 比較できるのは、合計 10 万行・300 万文字までです。それより大きいファイルは、開く・検索・置換だけ使えます )
 - 文字・行・矩形の選択、元に戻す／やり直し、自動インデント
+- 本文の右クリックメニュー。ダブルクリックで、語や URL をまとめて選択できます
 - 文字コード・BOM・改行コードの指定、外部での変更の検知、自動バックアップ
 - 構文の色分け、grep、印刷、選択範囲の16進表示。色分けの語・コメントの記号・ブロックと目次の規則は、言語ごとの「言語セット」にまとまっていて、環境設定の画面で、見て、複製して、直せます ( 拡張子との関連付けも、表で変えられます )
 - 単語補完：入力中に、2 文字以上打って手を止めると、候補のリストが出ます ( 最近打った語、開いたファイルの語、言語セットの語の順。`Tab` で確定。環境設定でオフにできます )
@@ -140,7 +141,7 @@ GitHub のアカウントがない場合は、メール ( freewaresupport@amnesi
 
 ## English summary
 
-**AmEditor** is a text editor for Windows 11 (x64). It works like Notepad out of the box, and you can layer vi-style editing (movement, visual selection, `:` commands, search and replace) on top whenever you want it. It opens very large text files (GB class), compares tabs side by side, shows the same document in a split view, has an outline pane, and supports syntax highlighting (defined per language as an editable "language set"), grep, macros and printing. The UI is available in Japanese and English.
+**AmEditor** is a text editor for Windows 11 (x64). It works like Notepad out of the box, and you can layer vi-style editing (movement, visual selection, `:` commands, search and replace) on top whenever you want it. It opens very large text files (GB class), compares tabs side by side, shows the same document in a split view, has an outline pane, and supports syntax highlighting (defined per language as an editable "language set"), grep, macros and printing. The UI is available in Japanese and English. A right-click menu in the text area, and double-click to select a word or a whole URL.
 
 - **Download:** [Latest release](https://github.com/amnesia828-coder/AmEditor-Release/releases/latest) → get `AmEditor-Setup-<version>.exe` from **Assets**.
 - **Updating from 1.x to 2.0.0 (some compatibility breaks):** syntax definitions were rebuilt as "language sets" (Preferences → Language Sets). Your own `keywords`, `comments` and `blocks` folders and the old related Preferences items are no longer read, so recreate them as language sets if you need them. The `:set` syntax changed (`:set nonumber` is now `:set number=off`); old forms are errors, so fix any macros (`.aem`) that use them. Your settings, history and macros are kept. See the [2.0.0 release notes](https://github.com/amnesia828-coder/AmEditor-Release/releases/tag/v2.0.0).
